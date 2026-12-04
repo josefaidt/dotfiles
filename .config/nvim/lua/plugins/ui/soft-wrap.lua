@@ -14,7 +14,28 @@ vim.g.wrap_column = vim.g.wrap_column or 120
 return {
 	"shortcuts/no-neck-pain.nvim",
 	cmd = { "NoNeckPain", "NoNeckPainResize", "NoNeckPainWidthUp", "NoNeckPainWidthDown" },
-	event = "VimEnter",
+	-- Enable on the first file rather than at startup: Snacks only opens the
+	-- dashboard when there is a single window, and the padding splits break that.
+	init = function()
+		local function enable()
+			vim.schedule(function()
+				require("no-neck-pain").enable()
+			end)
+		end
+		local group = vim.api.nvim_create_augroup("soft-wrap-first-file", {})
+		vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
+			group = group,
+			callback = function()
+				-- `once` would fire once per event, re-enabling after a manual toggle off.
+				vim.api.nvim_del_augroup_by_id(group)
+				if vim.v.vim_did_enter == 1 then
+					enable()
+				else
+					vim.api.nvim_create_autocmd("VimEnter", { once = true, callback = enable })
+				end
+			end,
+		})
+	end,
 	keys = {
 		{ "<leader>uw", "<cmd>NoNeckPain<cr>", desc = "Toggle soft wrap column" },
 		{
@@ -36,16 +57,9 @@ return {
 	opts = function()
 		return {
 			width = vim.g.wrap_column,
-			autocmds = { enableOnVimEnter = true },
 			-- The snacks explorer opens on the right (see snacks.lua); the default
 			-- is "left", which shrinks the wrong side and squeezes the editor.
-			integrations = {
-				snacks_picker = { position = "right" },
-				-- Leave the snacks dashboard full-width and uncentered; no-neck-pain
-				-- kicks in once a real file opens. Its default filetype list only has
-				-- "snacks", which doesn't match "snacks_dashboard".
-				dashboard = { enabled = true, filetypes = { "dashboard", "alpha", "starter", "snacks", "snacks_dashboard" } },
-			},
+			integrations = { snacks_picker = { position = "right" } },
 			-- Empty side splits: no number/sign clutter, and don't count as buffers.
 			buffers = {
 				wo = { fillchars = "eob: " },
