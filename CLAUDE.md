@@ -35,7 +35,7 @@ config here does nothing until it's stowed (or already symlinked). After a
 | `.githooks/`      | Version-controlled git hooks (see [Git Hooks](#git-hooks))          | —                          |
 | `Brewfile`        | Homebrew deps (brew/cask/cargo/tap)                                 | `brew bundle`              |
 | `setup.sh`        | Install/update entry point (see [Setup](#setup))                    | —                          |
-| `notes.md`        | Running todo/scratch list (see [Working through notes.md](#working-through-notesmd)) |          |
+| `notes.md`        | Running todo/scratch list, kept in the local checkout and never committed (see [Working through notes.md](#working-through-notesmd)) |          |
 
 ## Setup
 
@@ -209,9 +209,8 @@ skill (`/add-theme`). Prefer the `neovim` agent for nontrivial nvim config work.
 The `add-theme` skill registers a colorscheme in `theme.lua`; the `<leader>uC`
 Snacks picker discovers it automatically, so nothing in `keymaps.lua` needs editing.
 
-> Note: `.claude/agents/neovim.md` contains a config-structure map that has drifted
-> from the current tree (it references a `keymaps/` subdir, `telescope.lua`,
-> `diffview.lua`, `session.lua`, lualine). Trust this file and the live tree over it.
+`.claude/agents/neovim.md` points back to this section for the config's layout
+rather than keeping its own copy, so update the layout here only.
 
 ## Common Tasks
 
@@ -235,6 +234,6 @@ xdg-config-stow) and casks (1password-cli, warp, aerospace).
 
 ### Working through notes.md
 
-`notes.md` is a tracking doc. When addressing items line by line: mark done with
+`notes.md` is a local tracking doc, not in git, so a fresh clone has none. When addressing items line by line: mark done with
 `[ ]` → `[x]`; mark skipped/won't-fix with strikethrough (`~~- [ ] item~~`); add
 new items as `- [ ] description`. Keep it an accurate record of done vs. pending.
